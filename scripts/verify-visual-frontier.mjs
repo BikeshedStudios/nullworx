@@ -46,7 +46,7 @@ async function inspect(browser,suite){
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  const session=suite!=='webkit'?await context.newCDPSession(page):null;
  for(const [slug,prefix,controls] of [['refractive-type','A',['Dispersion','Deformation']],['impossible-material','C',['Tension','Iridescence']]]){
-  await page.goto(base+'/effects/'+slug);await page.getByRole('button',{name:'Activate full WebGL effect',exact:true}).click();
+  await page.goto(base+'/effects/'+slug);
   const surface=page.locator('[data-frontier]'),host=surface.locator('[role="img"]');
   async function resetLook(){
    const before=Number(await host.getAttribute('data-frames'));
