@@ -12,7 +12,7 @@ export function FrontierPlayground({ kind }: { kind: FrontierKind }) {
   const study = FRONTIER_STUDIES.find(item => item.slug === kind)!;
   const [variant, setVariant] = useState<Variant>(0), [values, setValues] = useState<Values>(study.defaults);
   const [paused, setPaused] = useState(false), [playOptIn, setPlayOptIn] = useState(false);
-  const [full, setFull] = useState(false), [epoch, setEpoch] = useState(0), [reset, setReset] = useState(0);
+  const [full, setFull] = useState(true), [epoch, setEpoch] = useState(0), [reset, setReset] = useState(0);
   const [sources, setSources] = useState<Record<string, string> | null>(null), [sourceStatus, setSourceStatus] = useState("");
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,13 +38,13 @@ export function FrontierPlayground({ kind }: { kind: FrontierKind }) {
       <div className={styles.variants} role="group" aria-label="Visual variant">{study.variants.map((label, index) => <button key={label} type="button" aria-pressed={variant === index} onClick={() => setVariant(index as Variant)}>{kind === "refractive-type" ? "A" : "C"}{index + 1} / {label}</button>)}</div>
       <div className={styles.sliders}>{study.labels.map((label, index) => <label key={label}><span>{label}<output>{values[index].toFixed(2)}</output></span><input aria-label={label} type="range" min="0" max="1" step="0.01" value={values[index]} onChange={event => setValues(current => index === 0 ? [Number(event.target.value), current[1]] : [current[0], Number(event.target.value)])} /></label>)}</div>
       <div className={styles.transport}>
-        <button type="button" className={styles.activate} onClick={() => { setFull(true); setEpoch(value => value + 1); }}>Activate full WebGL effect</button>
+        <button type="button" className={styles.activate} onClick={() => { setFull(true); setEpoch(value => value + 1); }}>{full ? "Retry full WebGL effect" : "Activate full WebGL effect"}</button>
         {full && <button type="button" onClick={() => setFull(false)}>Use lightweight preview</button>}
         <button type="button" onClick={() => { setPaused(true); setPlayOptIn(false); }}>Pause</button>
         <button type="button" onClick={() => { setPaused(false); setPlayOptIn(true); }}>Play</button>
         <button type="button" onClick={() => { setReset(value => value + 1); setPaused(false); setPlayOptIn(true); }}>Replay</button>
         <button type="button" onClick={resetAll}>Reset</button>
-        <span>Live 2D companion by default. Full geometry is loaded on activation. Reduced motion starts still.</span>
+        <span>Full WebGL geometry loads automatically. The lightweight preview is optional and is used if WebGL fails. Reduced motion starts still.</span>
       </div>
     </section>
     <section className={styles.source} aria-labelledby="frontier-install-title">
