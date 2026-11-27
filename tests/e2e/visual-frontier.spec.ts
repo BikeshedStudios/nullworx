@@ -54,7 +54,6 @@ for (const [slug, prefix, controls] of [
     page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`/effects/${slug}`);
-    await page.getByRole("button", { name: "Activate full WebGL effect", exact: true }).click();
     const surface=page.locator("[data-frontier]"), host=surface.locator('[role="img"]');
     const variants: string[] = [];
     for (const variant of [0,1]) {
@@ -64,6 +63,7 @@ for (const [slug, prefix, controls] of [
       await expect(surface).toHaveAttribute("data-variant", String(variant));
       await expect(surface).toHaveAttribute("data-mode", "full");
       await expect(surface.locator("canvas")).toHaveCount(1);
+      expect(await surface.locator("canvas").evaluate(canvas => Boolean((canvas as HTMLCanvasElement).getContext("webgl2")))).toBe(true);
       await expect(host).toHaveAttribute("data-running", "false");
       const canvas=surface.locator("canvas"), initial=await picture(canvas);
       variants.push(initial);
@@ -101,7 +101,6 @@ test("full renderer errors show a live fallback and complete copyable source is 
     } as typeof get;
   });
   await page.goto("/effects/refractive-type");
-  await page.getByRole("button",{name:"Activate full WebGL effect",exact:true}).click();
   await page.locator("[data-frontier]").scrollIntoViewIfNeeded();
   await expect(page.locator("[data-frontier]").getByRole("alert")).toContainText(/WebGL2/);
   await expect(page.locator("[data-frontier]")).toHaveAttribute("data-mode","light");
