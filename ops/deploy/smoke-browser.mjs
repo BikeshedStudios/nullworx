@@ -50,7 +50,6 @@ try {
       for (const variant of [0, 1]) await check(`visual frontier ${label}${variant + 1}`, async page => {
         await page.goto(`/effects/${slug}`);
         if (variant) await page.getByRole("button", { name: new RegExp(`^${label}2 /`) }).click();
-        await page.getByRole("button", { name: "Activate full WebGL effect", exact: true }).click();
         const surface = page.locator(`[data-frontier="${slug}"]`);
         await surface.scrollIntoViewIfNeeded();
         await expect(surface).toHaveAttribute("data-status", "ready");
