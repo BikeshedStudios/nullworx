@@ -23,7 +23,10 @@ const scopedPages = pathsForRelease(values.commit, publicPaths);
 const pages = commerce ? commercePages : legacy ? scopedPages.filter(path => path === "/" || path === "/effects" || path.startsWith("/effects/")) : scopedPages;
 // Only intercept public /media URLs and video files, never Next's /_next/static/media/*.woff2 fonts.
 const isVideoResource = url => url.pathname.startsWith("/media/") || /\.(?:mp4|webm)$/i.test(url.pathname);
-const browser = await chromium.launch({ channel:process.env.PLAYWRIGHT_CHANNEL || undefined, chromiumSandbox:true, headless: true });
+// GitHub-hosted runners cannot use the Chromium sandbox. These smoke checks run
+// against a local/loopback review server. Set PLAYWRIGHT_CHROMIUM_SANDBOX=1 where
+// a sandbox is available.
+const browser = await chromium.launch({ channel:process.env.PLAYWRIGHT_CHANNEL || undefined, chromiumSandbox: process.env.PLAYWRIGHT_CHROMIUM_SANDBOX === "1", headless: true });
 async function check(name, fn, options = {}) {
   const context = await browser.newContext({ baseURL: base.origin, viewport: { width: 390, height: 844 }, reducedMotion: "reduce", ...options });
   const page = await context.newPage();

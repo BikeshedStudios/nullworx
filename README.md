@@ -1,4 +1,4 @@
-> **Public source export.** This branch is a sanitized public integration candidate for the accepted Nullworx site and PHOSPHOR 08 homepage revision. See [Public source boundary](docs/public/SOURCE_BOUNDARY.md) for what is included, what is excluded, build/media provisioning, and [asset licences](docs/public/ASSET_LICENSES.md) for the code/media licence map. It has not been pushed or deployed; publication boundary approval is pending.
+> **Public source export.** This branch is a sanitized public integration candidate for the accepted Nullworx site and PHOSPHOR 08 homepage revision. See [Public source boundary](docs/public/SOURCE_BOUNDARY.md) for what is included, what is excluded, build/media provisioning, and [asset licences](docs/public/ASSET_LICENSES.md) for the code/media licence map. Publication boundary approved; sanitized source is published on GitHub `main`. This source does not deploy or control the production server.
 
 # nullworx.space — public source
 

@@ -87,5 +87,4 @@ See [`MEDIA_PROVISIONING.md`](../../MEDIA_PROVISIONING.md) and
 - Existing approved public assets: recorded provenance in
   [`docs/material-suite/SOURCE_RIGHTS.md`](../material-suite/SOURCE_RIGHTS.md).
 
-This branch is a candidate for explicit owner approval of the publication boundary.
-It has not been pushed to GitHub or deployed.
+This sanitized source was approved for the public publication boundary and pushed to GitHub `main` on 2026-12-20. Production deployment is handled separately through the owner-controlled release process; this branch contains no deployment workflow or credentials.
