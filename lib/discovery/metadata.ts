@@ -1,3 +1,4 @@
+import { HOME_TITLE, HOME_DESCRIPTION, RETIRED_EFFECTS } from "./commerce";
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_PUBLISHER, absoluteUrl } from "@/lib/site";
 import { assertDiscoveryManifest } from "./eligibility";
@@ -79,31 +80,25 @@ export function createPageMetadata({
 }
 
 export function homeMetadata(): Metadata {
-  assertDiscoveryManifest();
-  const page = getDiscoveryPage("/");
-  if (!page || page.indexStatus !== "index") throw new Error("Homepage is not approved for indexing.");
-  return createPageMetadata({
-    title: page.search.title,
-    description: page.search.description,
-    path: page.path,
-  });
+  return createPageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
 }
 
 export function galleryMetadata(): Metadata {
   assertDiscoveryManifest();
   const page = getDiscoveryPage("/effects");
-  if (!page || page.indexStatus !== "index") throw new Error("Gallery is not approved for indexing.");
+  if (!page) throw new Error("Gallery entry missing.");
   return createPageMetadata({
     title: page.search.title,
     description: page.search.description,
     path: page.path,
+    noIndex: true,
   });
 }
 
 export function effectMetadata(slug: string): Metadata {
   assertDiscoveryManifest();
   const effect = getDiscoveryEffect(slug);
-  if (!effect) {
+  if (!effect || RETIRED_EFFECTS.has(slug)) {
     return {
       title: `Effect not found — ${SITE_NAME}`,
       robots: robotsFor(true, true),
@@ -122,7 +117,7 @@ export function effectMetadata(slug: string): Metadata {
 export function notFoundMetadata(): Metadata {
   return {
     title: `Page not found — ${SITE_NAME}`,
-    description: "This nullworx.space route does not exist. Explore the effect gallery or return to the homepage.",
+    description: "This nullworx.space route does not exist. Explore Shopify storefronts or return to the homepage.",
     robots: robotsFor(true, true),
   };
 }

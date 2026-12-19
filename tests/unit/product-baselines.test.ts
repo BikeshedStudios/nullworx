@@ -19,8 +19,11 @@ describe("permanent accepted product baselines", () => {
     expect(existsSync("public/signature-hero-01")).toBe(false);
     expect(read("ops/deploy/check-public-assets.mjs")).not.toContain("signature-hero-01/");
   });
-  it("homepage mounts the automatic media adapter and retains the exact approved receipt", () => {
-    expect(read("app/page.tsx")).toContain("<HomeKoiField />");
+  it("homepage mounts commerce and retains the historical exact media receipt", () => {
+    expect(read("app/page.tsx")).toContain("<CommerceHome />");
+    expect(read("app/studio/commerce-home.tsx")).toContain("<LiveStorefrontViewer />");
+    expect(read("app/page.tsx")).not.toContain("HomeKoiField");
+    expect(read("next.config.ts")).not.toContain("NEXT_PUBLIC_ASCII_FEATURED_MEDIA");
     expect(read("components/white-journey/home-koi-field.tsx")).toContain('mode = "auto"');
     const receipt = parseFeaturedMedia(read("ops/deploy/ascii-featured-media.json"));
     expect(receipt).toMatchObject({ src: "/media/ascii/loop30-v2-807bb27e.mp4", sha256: LOOP30_SHA256, licenseBasis: "direct-permission", integrity: "server-sha256", credit: "Animal Exploration Project (@AnimalEP)" });

@@ -1,10 +1,13 @@
 import { test, expect } from "@playwright/test";
 
-test("support link goes to Bikeshed Studios", async ({ page }) => {
+test("commercial support link remains accessible", async ({ page }) => {
   await page.goto("/");
-  const support = page.getByRole("link", { name: "Support the experiments" }).first();
-  await expect(support).toHaveAttribute("href", "https://buymeacoffee.com/bikeshedstudios");
-  await expect(support).toHaveAttribute("rel", /noopener/);
+  if (process.env.NULLWORX_SITE === "operations") {
+    await expect(page.locator("main iframe")).toHaveCount(0);
+    await page.getByRole("link", { name: "Shopify studio", exact: true }).click();
+    await expect(page).toHaveURL(/\/studio$/);
+  }
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Support", exact: true })).toHaveAttribute("href", "/studio/support");
 });
 
 test("Drops destination doesn't silently collect emails without explicit activation", async ({ page }) => {
@@ -17,7 +20,7 @@ test("Drops destination doesn't silently collect emails without explicit activat
 
 test("published Bento Duo is discoverable but the premium files are not public", async ({ page, isMobile }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Explore Bento Duo" })).toHaveAttribute("href", "/kits/bento-duo");
+  await expect(page.locator('main a[href="/kits/bento-duo"]')).toHaveCount(0);
   await page.goto("/kits/bento-duo");
   await expect(page.getByRole("heading", { name: /Two ways to/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Orbit Bento 02" })).toBeVisible();

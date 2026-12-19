@@ -9,17 +9,18 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: { NULLWORX_SITE: process.env.NULLWORX_SITE === "operations" ? "operations" : "commerce" },
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
   reactStrictMode: true,
   trailingSlash: false,
   async rewrites() {
-    // The release builder supplies reviewed public metadata. Staging streams
-    // through Caddy without copying the video into the application artifact.
-    return process.env.NEXT_PUBLIC_ASCII_FEATURED_MEDIA ? [{
-      source: "/media/ascii/loop30-v2-807bb27e.mp4",
-      destination: "http://127.0.0.1:3403/media/ascii/loop30-v2-807bb27e.mp4",
-    }] : [];
+    // Public source hardcodes no media origin. Provision the cleared LOOP30
+    // stream separately and point NULLWORX_MEDIA_ORIGIN at the local listener.
+    const mediaOrigin = process.env.NULLWORX_MEDIA_ORIGIN?.replace(/\/$/, "");
+    if (process.env.NULLWORX_SITE !== "operations" || !mediaOrigin) return [];
+    const source = "/media/ascii/loop30-v2-807bb27e.mp4";
+    return [{ source, destination: `${mediaOrigin}${source}` }];
   },
   async headers() {
     return [
@@ -28,6 +29,8 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      { source: "/effects/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
+      { source: "/effects", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
       {
         source: "/lab/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

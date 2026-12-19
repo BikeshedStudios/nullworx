@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { commerceStructuredData, serviceStructuredData } from "@/lib/discovery/commerce-structured";
 import { DISCOVERY_MANIFEST } from "@/lib/discovery/manifest";
 import {
   effectStructuredData,
@@ -26,9 +27,9 @@ describe("structured data", () => {
     expect(data["@type"]).toBe("CollectionPage");
     const list = data.mainEntity as Record<string, unknown>;
     expect(list["@type"]).toBe("ItemList");
-    expect(list.numberOfItems).toBe(9);
+    expect(list.numberOfItems).toBe(6);
     const items = list.itemListElement as Array<Record<string, unknown>>;
-    expect(items).toHaveLength(9);
+    expect(items).toHaveLength(6);
     expect(data.name).toBe("UI Forge");
     expect(items.some(item => String(item.url).includes("digital-wake"))).toBe(false);
     expect(items.every((item) => String(item.url).startsWith("https://nullworx.space/effects/"))).toBe(true);
@@ -56,26 +57,13 @@ describe("structured data", () => {
     }
   });
 
-  it("uses only the rights-reviewed mineral image where it belongs", () => {
-    const sediment = effectStructuredData("sediment-reveal");
-    const graph = sediment!["@graph"] as Array<Record<string, unknown>>;
-    const source = graph.find((node) => node["@type"] === "SoftwareSourceCode")!;
-    expect(source.image).toBe("https://nullworx.space/material-wave-a/mineral-study.webp");
-
-    const magnetic = effectStructuredData("magnetic-focus");
-    const magneticSource = (magnetic!["@graph"] as Array<Record<string, unknown>>).find(
-      (node) => node["@type"] === "SoftwareSourceCode",
-    )!;
-    expect(magneticSource.image).toBeUndefined();
+  it("does not promote retired or archived effect structured data", () => {
+    for (const effect of DISCOVERY_MANIFEST.effects) expect(effectStructuredData(effect.slug)).toBeNull();
   });
-
-  it("provides a truthful breadcrumb trail", () => {
-    const data = effectStructuredData("ascii-waves");
-    const graph = data!["@graph"] as Array<Record<string, unknown>>;
-    const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList")!;
-    const items = breadcrumb.itemListElement as Array<Record<string, unknown>>;
-    expect(items.map((item) => item.name)).toEqual(["Home", "Effects", "ASCII Waves"]);
-    expect(items.map((item) => item.position)).toEqual([1, 2, 3]);
+  it("describes the actual independent Shopify service without offers or fake ratings", () => {
+    expect(commerceStructuredData()["@graph"].map(item => item["@type"])).toEqual(["WebSite", "Person"]);
+    expect(serviceStructuredData()["@type"]).toBe("Service");
+    expect(JSON.stringify(serviceStructuredData())).not.toMatch(/aggregateRating|review|offers/);
   });
 
   it("escapes script-breaking characters before HTML injection", () => {

@@ -1,4 +1,5 @@
-import { SITE_NAME, SITE_COLLECTION_NAME, SITE_DESCRIPTION, SOURCE_REPOSITORY, siteOrigin } from "@/lib/site";
+import { SITE_NAME, SITE_COLLECTION_NAME, SOURCE_REPOSITORY, siteOrigin } from "@/lib/site";
+import { HOME_TITLE, HOME_DESCRIPTION } from "./commerce";
 import { FRONTIER_DISCOVERY } from "./visual-frontier";
 import { DiscoveryManifestSchema, type DiscoveryEffect, type DiscoveryManifest } from "./schema";
 
@@ -24,16 +25,15 @@ const rawManifest = {
       path: "/",
       search: {
         primaryIntent: "learn",
-        primaryQuery: "procedural react effects",
+        primaryQuery: "custom Shopify themes and Liquid development",
         relatedQueries: [
-          "react visual effects library",
-          "creative coding react components",
-          "webgl ascii effect",
-          "react animation components",
+          "Shopify theme customization",
+          "Shopify developer Sweden",
+          "custom Liquid sections",
+          "Shopify storefront troubleshooting",
         ],
-        title: "nullworx.space — UI Forge React effects",
-        description:
-          SITE_DESCRIPTION,
+        title: HOME_TITLE,
+        description: HOME_DESCRIPTION,
       },
       indexStatus: "index",
       evidence: {
@@ -494,7 +494,7 @@ const rawManifest = {
   ],
 } satisfies DiscoveryManifest;
 
-export const DISCOVERY_MANIFEST: DiscoveryManifest = DiscoveryManifestSchema.parse(rawManifest);
+export const DISCOVERY_MANIFEST: DiscoveryManifest = DiscoveryManifestSchema.parse({ ...rawManifest, pages: rawManifest.pages.map(page => page.path === "/effects" ? { ...page, indexStatus: "noindex" } : page), effects: rawManifest.effects.map(effect => ({ ...effect, indexStatus: "noindex" })) });
 
 export function getDiscoveryPage(path: "/" | "/effects" | "/kits/bento-duo") {
   return DISCOVERY_MANIFEST.pages.find((page) => page.path === path);

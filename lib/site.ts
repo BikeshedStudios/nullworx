@@ -1,9 +1,9 @@
 export const SITE_NAME = "nullworx.space";
 export const SITE_COLLECTION_NAME = "UI Forge";
 export const SITE_PUBLISHER = "Bikeshed Studios";
-export const SITE_TAGLINE = "UI Forge React effects";
+export const SITE_TAGLINE = "Shopify themes and Liquid development";
 export const SITE_DESCRIPTION =
-  "Explore UI Forge at nullworx.space: an expressive React effects kit by Bikeshed Studios, with live typography, interaction, ASCII and material studies.";
+  "Independent Shopify theme and development studio in Sweden. Explore live SIGNAL, PRESS and STAPLE demos, custom Liquid sections and storefront troubleshooting.";
 export const SITE_LANGUAGE = "en";
 export const SOURCE_REPOSITORY = "https://github.com/BikeshedStudios/nullworx";
 export const OWNER_PROFILE = "https://github.com/CipherCuttle";
@@ -82,12 +82,12 @@ export const gumroadProductUrl = publishedGumroadProductUrl(
 );
 
 export const primaryNav = [
-  { href: "/effects", label: "Effects" },
+  { href: "/studio/services", label: "Shopify services" },
   { href: "/about", label: "About" },
 ] as const;
 
 export const footerNav = [
-  { href: "/effects", label: "Effects" },
+  { href: "/studio/services", label: "Shopify services" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
   { href: "/licenses", label: "Licenses" },

@@ -2,17 +2,14 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { DISCOVERY_MANIFEST } from "@/lib/discovery/manifest";
-import { getIndexableEffects, getIndexablePages } from "@/lib/discovery/eligibility";
+import { INDEXABLE_PATHS } from "@/lib/discovery/commerce";
 
 describe("sitemap and robots", () => {
   it("publishes exactly the approved canonical URLs", () => {
     const entries = sitemap();
-    const expected = [
-      ...getIndexablePages().map((page) => page.path),
-      ...getIndexableEffects().map((effect) => effect.canonicalPath),
-    ].map((path) => (path === "/" ? "https://nullworx.space" : `https://nullworx.space${path}`));
+    const expected = INDEXABLE_PATHS.map((path) => (path === "/" ? "https://nullworx.space" : `https://nullworx.space${path}`));
 
-    expect(entries).toHaveLength(12);
+    expect(entries).toHaveLength(10);
     expect(entries.map((entry) => entry.url)).toEqual(expected);
     expect(new Set(entries.map((entry) => entry.url)).size).toBe(entries.length);
     expect(entries.every((entry) => entry.url === "https://nullworx.space" || entry.url.startsWith("https://nullworx.space/"))).toBe(true);
@@ -25,7 +22,10 @@ describe("sitemap and robots", () => {
       "/effects/digital-wake",
       "/lab/forge-factory-01",
       "/tools/fin-editor-012.html",
-      "/about",
+      "/effects",
+      "/effects/ascii-waves",
+      "/effects/refractive-type",
+      "/effects/impossible-material",
       "/privacy",
       "/licenses",
       "/robots.txt",
@@ -35,19 +35,8 @@ describe("sitemap and robots", () => {
     }
   });
 
-  it("uses fixed content dates instead of the current build time", () => {
-    const entries = sitemap();
-    const dateStrings = entries.map((entry) =>
-      entry.lastModified instanceof Date
-        ? entry.lastModified.toISOString()
-        : new Date(entry.lastModified ?? 0).toISOString(),
-    );
-    const expectedDates = [
-      ...getIndexablePages().map((page) => page.lastModified),
-      ...getIndexableEffects().map((effect) => effect.lastModified),
-    ].map((date) => date + "T00:00:00.000Z");
-    expect(dateStrings).toEqual(expectedDates);
-    expect(new Set(dateStrings).size).toBe(3);
+  it("does not invent content modification dates", () => {
+    expect(sitemap().every(entry => entry.lastModified === undefined)).toBe(true);
   });
 
   it("emits a crawl policy with the canonical sitemap and private utility exclusions", () => {
@@ -62,6 +51,6 @@ describe("sitemap and robots", () => {
 
   it("keeps the manifest effect count stable while only approved effects are submitted", () => {
     expect(DISCOVERY_MANIFEST.effects).toHaveLength(10);
-    expect(sitemap()).toHaveLength(3 + 9);
+    expect(sitemap()).toHaveLength(10);
   });
 });

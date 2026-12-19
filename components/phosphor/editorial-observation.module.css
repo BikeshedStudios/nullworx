@@ -1,0 +1,727 @@
+/* PHOSPHOR 05 — observation editorial.
+   Native sticky reading rail, paper typography, no terminal surface. */
+
+.section {
+  --ed-annot: #785433;
+  --ed-muted: rgb(30 22 36 / 68%);
+  --ed-line: rgb(30 22 36 / 16%);
+  --ed-faint: rgb(30 22 36 / 10%);
+  position: relative;
+  z-index: 2;
+  padding: clamp(88px, 13svh, 176px) clamp(20px, 5vw, 80px) clamp(96px, 14svh, 190px);
+  border-top: 1px solid var(--ph-line, rgb(30 22 36 / 18%));
+  background:
+    radial-gradient(ellipse 56% 64% at 94% 0%, rgb(255 178 74 / 9%), transparent 72%),
+    var(--ph-paper, #f4f1ea);
+  color: var(--ph-ink, #1e1624);
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 110px);
+}
+
+.headLeft,
+.headRight {
+  min-width: 0;
+}
+
+.headLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.title {
+  margin: clamp(34px, 5vw, 74px) 0 0;
+  color: var(--ph-ink, #1e1624);
+  font-family: var(--nw-font-accent), "Instrument Serif", Georgia, serif;
+  font-size: clamp(4.1rem, 9.2vw, 10.4rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.titleLine {
+  display: block;
+}
+
+.title em {
+  font-style: italic;
+}
+
+.headRight {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.5vw, 34px);
+}
+
+.pointField {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  margin: clamp(28px, 3.5vw, 48px) 0 0;
+  color: rgb(30 22 36 / 23%);
+  pointer-events: none;
+}
+
+.lede {
+  max-width: 43ch;
+  margin: 0;
+  color: var(--ph-ink, #1e1624);
+  font-size: clamp(15px, 1.28vw, 20px);
+  line-height: 1.66;
+  text-wrap: pretty;
+}
+
+.indexBlock {
+  padding-top: 16px;
+  border-top: 1px solid var(--ed-line);
+}
+
+.indexLabel {
+  margin: 0 0 8px;
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.indexList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indexLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--ed-faint);
+  color: var(--ed-muted);
+  font-family: var(--nw-font-primary), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.indexLink:hover {
+  border-bottom-color: var(--ed-annot);
+  color: var(--ph-ink, #1e1624);
+}
+
+.indexLink[data-active="true"] {
+  border-bottom-color: var(--ph-amber, #ffb24a);
+  color: var(--ph-ink, #1e1624);
+}
+
+.indexLink:focus-visible {
+  outline: 2px solid var(--ph-ink, #1e1624);
+  outline-offset: 3px;
+}
+
+.indexNumber {
+  flex: none;
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.boundary {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ed-line);
+  color: rgb(30 22 36 / 64%);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+.boundaryLabel {
+  color: var(--ed-annot);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.sequence {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  column-gap: clamp(44px, 6.5vw, 116px);
+  margin-top: clamp(66px, 8vw, 128px);
+}
+
+.rail {
+  position: sticky;
+  top: clamp(68px, 9svh, 112px);
+  grid-column: 1;
+  align-self: start;
+  min-width: 0;
+}
+
+.railInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.2vw, 32px);
+  max-width: 33rem;
+}
+
+.railTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ed-line);
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.railStage {
+  display: grid;
+  gap: 10px;
+}
+
+.railKicker {
+  margin: 0;
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.railName {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  color: var(--ph-ink, #1e1624);
+  font-family: var(--nw-font-accent), "Instrument Serif", Georgia, serif;
+  font-size: clamp(4.1rem, 6.4vw, 7.2rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+}
+
+.railNumber {
+  flex: none;
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.railCode {
+  display: grid;
+  gap: 12px;
+}
+
+.codeHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+  padding-top: 14px;
+  border-top: 1px solid var(--ed-line);
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.codeHead span:last-child {
+  color: var(--ed-muted);
+}
+
+.codeList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codeLine {
+  display: grid;
+  grid-template-columns: 8px minmax(6.4rem, 0.36fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 -12px;
+  padding: 13px 12px;
+  border-top: 1px solid var(--ed-faint);
+  border-left: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.codeLine:last-child {
+  border-bottom: 1px solid var(--ed-faint);
+}
+
+.codeLine[data-active="true"] {
+  border-left-color: var(--ph-amber, #ffb24a);
+  background: linear-gradient(90deg, rgb(255 178 74 / 10%), transparent 78%);
+}
+
+.codeDot {
+  align-self: center;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--ph-ink, #1e1624);
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0.5;
+  transition: background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.codeLine[data-active="true"] .codeDot,
+.inlineLine[data-active="true"] .codeDot {
+  border-color: var(--ed-annot);
+  background: var(--ph-amber, #ffb24a);
+  opacity: 1;
+}
+
+.codeKey {
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.codeValue {
+  min-width: 0;
+  color: var(--ed-muted);
+  font-family: var(--nw-font-primary), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+.codeLine[data-active="true"] .codeValue,
+.inlineLine[data-active="true"] .codeValue {
+  color: var(--ph-ink, #1e1624);
+}
+
+.annotation {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ed-line);
+}
+
+.annotationLabel {
+  margin: 0;
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.annotationText {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--ph-ink, #1e1624);
+  font-family: var(--nw-font-accent), "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.45rem, 1.9vw, 2.05rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.rows {
+  display: flex;
+  grid-column: 2;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: clamp(640px, 100svh, 980px);
+  padding: clamp(30px, 4svh, 52px) 0 clamp(74px, 8svh, 108px);
+  border-top: 1px solid var(--ed-line);
+  scroll-margin-top: clamp(74px, 9svh, 112px);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rowKicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.rowKicker::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--ed-annot);
+  border-radius: 50%;
+  opacity: 0.42;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+
+.row[data-active="true"] .rowKicker::before {
+  background: var(--ph-amber, #ffb24a);
+  opacity: 1;
+}
+
+.rowNumber {
+  color: var(--ph-ink, #1e1624);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.rowTitle {
+  max-width: 15ch;
+  margin: 0;
+  color: var(--ph-ink, #1e1624);
+  font-family: var(--nw-font-accent), "Instrument Serif", Georgia, serif;
+  font-size: clamp(3.25rem, 5.9vw, 6.7rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.rowTitle:focus-visible {
+  outline: 2px solid var(--ed-annot);
+  outline-offset: 6px;
+}
+
+.rowBody {
+  max-width: 56ch;
+  margin: clamp(26px, 3.4vw, 44px) 0 0;
+  color: var(--ph-ink, #1e1624);
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.rowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 62ch;
+  margin: clamp(28px, 3.6vw, 52px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ed-line);
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.rowMeta::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ph-amber, #ffb24a);
+}
+
+/* The inline code is the canonical, screen-reader-accessible copy of every
+   stage's data shape and annotations. It is visually hidden while the sticky
+   rail supplies the desktop reading view, and becomes the visible inline code
+   on narrow screens. */
+.inlineCode {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+
+.inlineHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ed-line);
+  color: var(--ed-annot);
+  font-family: var(--nw-font-technical), monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.inlineHead span:last-child {
+  color: var(--ed-muted);
+}
+
+.inlineList {
+  display: grid;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inlineLine {
+  padding: 16px 0;
+  border-top: 1px solid var(--ed-faint);
+}
+
+.inlineLineTop {
+  display: grid;
+  grid-template-columns: 8px minmax(6.5rem, 0.4fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+}
+
+.inlineNote {
+  margin: 10px 0 0 18px;
+  padding-left: 12px;
+  border-left: 1px solid var(--ed-line);
+  color: rgb(30 22 36 / 76%);
+  font-family: var(--nw-font-accent), "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.15rem, 4.7vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.inlineLine[data-active="true"] .inlineNote {
+  border-left-color: var(--ph-amber, #ffb24a);
+  color: var(--ph-ink, #1e1624);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .annotationText {
+    animation: annotation-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes annotation-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding-top: clamp(72px, 9svh, 110px);
+    padding-bottom: clamp(84px, 11svh, 144px);
+  }
+
+  .masthead {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 40px;
+  }
+
+  .headRight {
+    gap: 26px;
+  }
+
+  .pointField {
+    width: min(100%, 24rem);
+  }
+
+  .title {
+    margin-top: 34px;
+    font-size: clamp(3.6rem, 14.8vw, 7rem);
+    line-height: 0.84;
+  }
+
+  .sequence {
+    display: block;
+    margin-top: 46px;
+  }
+
+  .rail {
+    position: sticky;
+    z-index: 8;
+    top: 0;
+    margin: 0 calc(-1 * clamp(20px, 5vw, 40px));
+    padding: 10px clamp(20px, 5vw, 40px);
+    border-top: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--ed-line);
+    background: var(--ph-paper, #f4f1ea);
+    box-shadow: 0 10px 24px rgb(30 22 36 / 5%);
+  }
+
+  .railInner {
+    display: block;
+    max-width: none;
+  }
+
+  .railTop,
+  .railKicker,
+  .railCode,
+  .annotation {
+    display: none;
+  }
+
+  .railStage {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .railName {
+    gap: 8px;
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1;
+  }
+
+  .railNumber {
+    font-size: 9px;
+  }
+
+  .rows {
+    display: block;
+  }
+
+  .row {
+    min-height: 0;
+    padding: 46px 0 64px;
+    border-top: 1px solid var(--ed-line);
+    scroll-margin-top: 64px;
+  }
+
+  .row:first-child {
+    padding-top: 46px;
+    border-top: 1px solid var(--ed-line);
+  }
+
+  .rowTitle {
+    max-width: 13ch;
+    font-size: clamp(3rem, 13vw, 4.8rem);
+  }
+
+  .rowBody {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .rowMeta {
+    margin-top: 28px;
+  }
+
+  .inlineCode {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: clamp(34px, 5vw, 48px) 0 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .rail {
+    margin-right: -20px;
+    margin-left: -20px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .rowTitle {
+    font-size: clamp(2.75rem, 14vw, 4rem);
+  }
+
+  .inlineLineTop {
+    grid-template-columns: 8px minmax(5.4rem, 0.36fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .inlineLineTop .codeKey {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annotationText {
+    animation: none;
+  }
+
+  .indexLink,
+  .codeLine,
+  .codeDot,
+  .codeValue,
+  .rowKicker::before {
+    transition: none;
+  }
+}
+
+.indexLabel, .indexNumber, .boundaryLabel, .railNumber, .codeKey,
+.railTop, .railKicker, .codeHead, .rowKicker, .inlineHead, .annotationLabel { font-size:.72rem }
+.section :is(input, button, a) { scroll-margin-block:86px }
+.section { scroll-margin-top:0 }
+.row { scroll-margin-top:78px }
+@media (max-width:960px) {
+  .inlineCode { margin-top:1.6rem }
+  .inlineNote { font-size:1.125rem }
+}

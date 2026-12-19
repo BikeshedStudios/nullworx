@@ -33,13 +33,13 @@ test("Bento Duo is live and responsive at 390px", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("homepage Bento teaser is interactive, not a screenshot", async ({ page }) => {
+test("commerce homepage does not mount legacy Bento teaser", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("[data-teaser='orbit']")).toBeVisible();
-  await expect(page.locator("[data-teaser='foil']")).toBeVisible();
-  await expect(page.locator("[data-teaser] img")).toHaveCount(0);
-  await page.locator("[data-teaser='orbit']").getByRole("button", { name: /Still objects/i }).first().click();
-  await expect(page.locator("[data-teaser='orbit']")).toContainText("Still objects");
-  await page.locator("[data-teaser='foil']").getByRole("button", { name: /Oxide bloom/i }).click();
-  await expect(page.locator("[data-teaser='foil'] [data-material='oxide']").first()).toBeVisible();
+  if (process.env.NULLWORX_SITE === "operations") {
+    await expect(page.locator("main iframe")).toHaveCount(0);
+    await page.getByRole("link", { name: "Shopify studio", exact: true }).click();
+    await expect(page).toHaveURL(/\/studio$/);
+  }
+  await expect(page.locator("[data-teaser]")).toHaveCount(0);
+  await expect(page.locator("main iframe")).toHaveCount(1);
 });

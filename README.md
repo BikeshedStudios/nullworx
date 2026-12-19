@@ -1,8 +1,10 @@
-# nullworx.space — UI Forge
+> **Public source export.** This branch is a sanitized public integration candidate for the accepted Nullworx site and PHOSPHOR 08 homepage revision. See [Public source boundary](docs/public/SOURCE_BOUNDARY.md) for what is included, what is excluded, build/media provisioning, and [asset licences](docs/public/ASSET_LICENSES.md) for the code/media licence map. It has not been pushed or deployed; publication boundary approval is pending.
 
-[nullworx.space](https://nullworx.space) is the brand. **UI Forge** is the React effects kit, published by **Bikeshed Studios**.
+# nullworx.space — public source
 
-Explore live typography, pointer interactions, procedural ASCII and material studies. The gallery runs as one Next.js application. Magnetic Focus is also independently installable into React apps through the shadcn GitHub registry.
+[nullworx.space](https://nullworx.space) is the brand of **Bikeshed Studios**. The accepted public site leads with the Shopify studio portfolio (`/studio`) and includes the operational-research homepage under `NULLWORX_SITE=operations`. The UI Forge effects and installation material remain below for the retained routes.
+
+The public source export is sanitized for GitHub; see the note above and [Public source boundary](docs/public/SOURCE_BOUNDARY.md). The private production candidate is preserved separately and is not this branch.
 
 ![UI Forge at nullworx.space: typography and original procedural ASCII waves](docs/images/ui-forge-home.png)
 
@@ -47,41 +49,38 @@ Requires React and CSS Modules. The registry installs the component, stylesheet 
 
 ## Effects and media
 
-The public gallery contains Magnetic Focus, Glyph Morph, Prism Text, ASCII Waves, Ashfall Type, Seam Erosion, Sediment Reveal, Refractive Type and Impossible Material. Magnetic Focus is the only independently verified registry item. The other effects remain gallery/source studies. Digital Wake remains an experimental beta outside the public gallery; its source is retained for local review.
+The current public commerce-first site retains the effect routes for Magnetic Focus, Glyph Morph, Prism Text, Digital Wake, Ashfall Type, Seam Erosion and Sediment Reveal. ASCII Waves, Refractive Type and Impossible Material were retired from public runtime by the accepted commerce-first decision; historical source and specs remain in Git. Magnetic Focus is the only independently verified registry item. Digital Wake remains an experimental beta outside the public sitemap.
 
-The homepage and ASCII preview use original procedural waves. You can select your own video in the browser; selected files are not uploaded. Restricted footage, masks, motion sidecars and extracted frames are excluded. Video redistribution rights remain unverified, and a clean clone requires no private media to build or display the procedural previews.
+The operational homepage uses provisioned LOOP30/aquarium media when available and its built-in procedural fallback otherwise. No video, mask, sidecar or restricted frame is committed. Selected local video files stay in the browser and are not uploaded. A clean clone builds and displays the fallback without private media; provisioning is documented in [MEDIA_PROVISIONING.md](MEDIA_PROVISIONING.md) and [Public source boundary](docs/public/SOURCE_BOUNDARY.md).
 
-Code is [MIT](LICENSE), retaining the original CipherCuttle copyright. Font and dependency notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The included generated Sediment raster has [documented reuse permission and provenance](docs/material-suite/SOURCE_RIGHTS.md). The screenshot above shows only the clean site's original procedural content. See [MEDIA_PROVISIONING.md](MEDIA_PROVISIONING.md) for the separate local-media contract.
+Code is [MIT](LICENSE), retaining the original CipherCuttle copyright, **except components with their own notices** — notably the pre-existing Signature Hero/Living Type in `components/signature-hero/`, which is outside the MIT release and needs an owner rights decision. Font and dependency notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The included generated Sediment raster has [documented reuse permission and provenance](docs/material-suite/SOURCE_RIGHTS.md). The screenshot above shows only the clean site's original procedural content. See [MEDIA_PROVISIONING.md](MEDIA_PROVISIONING.md) for the separate local-media contract and [docs/public/ASSET_LICENSES.md](docs/public/ASSET_LICENSES.md) for the public-source media classification, display-only owner assets and exclusions.
 
-## Verify and contribute
+## Verify and test
+
+Current public gates (run with no `NULLWORX_SITE`; they build and test the commerce surface):
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm exec playwright install chromium --with-deps
 pnpm verify
-pnpm test:distribution
-CLEAN_CLONE=1 pnpm test:e2e
-pnpm test:launch
-pnpm test:distribution:site
+node scripts/check-public-boundary.mjs
+bash ops/deploy/commerce-check.sh "$PWD/../nullworx-commerce-reports"   # pass an absolute report directory
 ```
 
-`test:distribution` installs only from the pinned public GitHub commit, with no local-source fallback. Restricted-media tests explicitly skip in a clean clone. [Release evidence](docs/releases/PUBLIC_DISTRIBUTION_01.md) separates technical readiness from search indexing and lists the final publication steps.
+`commerce-check.sh` runs the current 55-test browser suite, retained Digital Wake checks, controller/smoke checks, distribution consumers, strict HTTP/browser smoke and accessibility. It installs fixtures/receipts under the report directory; public CI uses `$RUNNER_TEMP`. `test:distribution` installs only from the pinned public GitHub commit, with no local-source fallback. The clean-clone provisioned-media tests skip by accepted design.
 
-Use [EFFECT_REGISTRY.md](EFFECT_REGISTRY.md) and [ADDING_AN_EFFECT.md](ADDING_AN_EFFECT.md) when contributing.
+Historical suites (`pnpm test:e2e` full selection, `pnpm test:launch`, `pnpm test:distribution:site`, ASCII/Frontier specs, and `PLAYGROUND_01C_RECEIPTS` fixture setup) target routes retired by the commerce-first decision. They are retained in Git for history and are not part of current public CI; see [CI results and root-cause analysis](docs/public/CI_NOTES.md) and [Public source boundary](docs/public/SOURCE_BOUNDARY.md). Do not treat their old expectations (nine effects, twelve sitemap URLs) as current product state.
 
-## Visual Frontier
+Use [EFFECT_REGISTRY.md](EFFECT_REGISTRY.md) and [ADDING_AN_EFFECT.md](ADDING_AN_EFFECT.md) for retained effect work.
+
+## Visual Frontier (historical)
 
 Refractive Type (Spectral mass / Split signal) and Impossible Material
-(Quicksilver / Folded mineral) are owner-approved public effects. Homepage and
-gallery cards mount live Canvas2D companions; **Full preview** explicitly loads
-the actual approved renderer in the bounded card. The playground provides both
-variants, original controls, pause/replay/reset and the complete copyable source.
-One shared GPU lease serializes full renderer creation/disposal across cards.
-
-See [installation](docs/visual-frontier/INSTALL.md),
+(Quicksilver / Folded mineral) were owner-approved public effects before the
+commerce-first decision retired their public routes. Their source, variants,
+installed tests and publication records remain in Git; `/effects/refractive-type`
+and `/effects/impossible-material` now return 404 by design. See
+[installation](docs/visual-frontier/INSTALL.md),
 [source and asset rights](docs/visual-frontier/SOURCE_RIGHTS.md) and
-[publication contracts](docs/visual-frontier/PROMOTION_01.md). The public sitemap
-contains twelve canonical URLs. The private experiment and rejected study remain
-outside production. `pnpm test:distribution:frontier` verifies actual clipboard
-source in fresh Next/Vite fixtures; `pnpm test:visual-frontier` records browser and
-performance evidence (set its receipt/base URL environment variables).
+[publication contracts](docs/visual-frontier/PROMOTION_01.md). The current public
+sitemap contains ten canonical URLs, not twelve.

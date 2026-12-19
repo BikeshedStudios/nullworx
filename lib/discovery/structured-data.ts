@@ -1,4 +1,5 @@
 import { SITE_COLLECTION_NAME, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_NAME, SITE_PUBLISHER, SOURCE_REPOSITORY, absoluteUrl } from "@/lib/site";
+import { RETIRED_EFFECTS } from "./commerce";
 import { DISCOVERY_MANIFEST, getDiscoveryEffect } from "./manifest";
 import { BENTO_DUO } from "@/lib/bento-duo";
 
@@ -40,7 +41,7 @@ export function homeStructuredData(): JsonLd {
 }
 
 export function galleryStructuredData(): JsonLd {
-  const approved = DISCOVERY_MANIFEST.effects.filter(effect => effect.releaseState === "approved");
+  const approved = DISCOVERY_MANIFEST.effects.filter(effect => effect.releaseState === "approved" && !RETIRED_EFFECTS.has(effect.slug));
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

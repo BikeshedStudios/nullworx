@@ -18,14 +18,13 @@ export default function NotFound() {
           This page was never <em>here.</em>
         </h1>
         <p>
-          The URL may be mistyped or the page may have moved. Explore the collection to find a
-          working playground and its source.
+          The URL may be mistyped or the page may have moved. Explore our live Shopify storefronts or development services.
         </p>
         <div className={styles.actions}>
           <Link className="button" href="/">
             Return to Nullworx <span className="arrow" aria-hidden="true">↗</span>
           </Link>
-          <Link className="text-link" href="/effects">Explore effects <span aria-hidden="true">→</span></Link>
+          <Link className="text-link" href="/studio/services">Shopify services <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </main>

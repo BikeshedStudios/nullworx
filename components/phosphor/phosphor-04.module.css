@@ -1,0 +1,179 @@
+/* PHOSPHOR 04 — scoped waterline audition overrides. The 03 module remains the
+   base and is never edited. */
+
+.experience04 {
+  --ph-waterline-fish: 10svh;
+  --ph-waterline-wordmark: 30svh;
+  --ph-waterline-interface: 45svh;
+}
+
+/* B/C use equal stage height and travel so the paper boundary reaches the top
+   exactly when the sticky stage would unpin. A keeps the authentic 80svh mobile
+   travel; reduced motion keeps the accepted static state. */
+@media (prefers-reduced-motion: no-preference) {
+  .experience04[data-waterline="B"],
+  .experience04[data-waterline="C"] {
+    --hero-travel: 100svh;
+  }
+}
+
+/* Interface plane: the accepted foreground controls move as one recession
+   layer while the wordmark keeps its own independent translation. */
+.interfacePlane {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Waterline B/C — activate only after the first scroll increment. */
+.hero04[data-waterline="B"][data-departing="true"] .fishPlane,
+.hero04[data-waterline="C"][data-departing="true"] .fishPlane {
+  transform: translateY(calc(var(--hero-progress) * calc(-1 * var(--ph-waterline-fish))));
+  will-change: transform;
+}
+
+.hero04[data-waterline="B"][data-departing="true"] .wordmarkPlane,
+.hero04[data-waterline="C"][data-departing="true"] .wordmarkPlane {
+  transform: translate(-50%, -50%) translateY(calc(var(--hero-progress) * calc(-1 * var(--ph-waterline-wordmark))));
+  opacity: 1;
+  will-change: transform;
+}
+
+.hero04[data-waterline="B"][data-departing="true"] .interfacePlane,
+.hero04[data-waterline="C"][data-departing="true"] .interfacePlane {
+  transform: translateY(calc(var(--hero-progress) * calc(-1 * var(--ph-waterline-interface))));
+  will-change: transform;
+}
+
+.hero04[data-waterline="B"][data-departing="true"] [data-waterline-topbar],
+.hero04[data-waterline="C"][data-departing="true"] [data-waterline-topbar],
+.hero04[data-waterline="B"][data-departing="true"] [data-waterline-bottombar],
+.hero04[data-waterline="C"][data-departing="true"] [data-waterline-bottombar] {
+  transform: none;
+  opacity: 1;
+}
+
+.hero04[data-waterline="B"][data-departing="true"] [data-waterline-audition],
+.hero04[data-waterline="C"][data-departing="true"] [data-waterline-audition] {
+  /* The controls stay horizontally centred while their plane recedes. */
+  transform: translateX(-50%);
+  opacity: 1;
+}
+
+.hero04[data-waterline="B"][data-departing="true"] [data-waterline-registration],
+.hero04[data-waterline="C"][data-departing="true"] [data-waterline-registration] {
+  transform: none;
+  /* The accepted glyph opacity is a constant, not a fade. */
+  opacity: 0.72;
+}
+
+.hero04[data-waterline="B"][data-departing="true"] [data-waterline-wordmark],
+.hero04[data-waterline="C"][data-departing="true"] [data-waterline-wordmark],
+.hero04[data-waterline="B"][data-departing="true"] [data-waterline-interface],
+.hero04[data-waterline="C"][data-departing="true"] [data-waterline-interface] {
+  opacity: 1;
+}
+
+/* Audition panel: the approved preset returns alongside the reference reset. */
+.auditionPanel {
+  /* Keeps the 03 panel geometry; only the added action affects width. */
+}
+
+.hero04 .actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .experience04 {
+    --ph-waterline-fish: 6svh;
+    --ph-waterline-wordmark: 18svh;
+    --ph-waterline-interface: 26svh;
+  }
+
+  .hero04[data-waterline="B"][data-departing="true"] .fishPlane,
+  .hero04[data-waterline="C"][data-departing="true"] .fishPlane {
+    transform: translateY(calc(var(--hero-progress) * calc(-1 * var(--ph-waterline-fish))));
+  }
+
+  .hero04[data-waterline="B"][data-departing="true"] .wordmarkPlane,
+  .hero04[data-waterline="C"][data-departing="true"] .wordmarkPlane {
+    transform: translate(-50%, -50%) translateY(calc(var(--hero-progress) * calc(-1 * var(--ph-waterline-wordmark))));
+  }
+
+  .hero04[data-waterline="B"][data-departing="true"] .interfacePlane,
+  .hero04[data-waterline="C"][data-departing="true"] .interfacePlane {
+    transform: translateY(calc(var(--hero-progress) * calc(-1 * var(--ph-waterline-interface))));
+  }
+}
+
+@media (max-width: 560px) {
+  .hero04 .actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .hero04 .actions button {
+    min-height: 30px;
+    padding: 5px 3px;
+    font-size: 8px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+
+/* Waterline C — one restrained optical boundary inside the top edge of the
+   paper. Pure decoration, feature-gated, with no fallback and no reduced-motion
+   rendering. Uses the first 100svh of the root scroll only. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .experience04[data-waterline="C"] :global(#purpose)::before,
+    .experience04[data-waterline="C"] :global(#purpose)::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      animation: waterline-edge-envelope linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0svh 100svh;
+    }
+
+    .experience04[data-waterline="C"] :global(#purpose)::before {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgb(226 255 252 / 0.62) 18%,
+        rgb(240 255 253 / 0.9) 50%,
+        rgb(226 255 252 / 0.62) 82%,
+        transparent 100%
+      );
+    }
+
+    .experience04[data-waterline="C"] :global(#purpose)::after {
+      height: 8px;
+      background: linear-gradient(
+        180deg,
+        rgb(190 250 247 / 0.2) 0%,
+        rgb(190 250 247 / 0.07) 38%,
+        transparent 100%
+      );
+    }
+  }
+}
+
+@keyframes waterline-edge-envelope {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}

@@ -113,8 +113,19 @@ try {
       await page.locator('#default').scrollIntoViewIfNeeded();
       await page.waitForTimeout(150);
       const canvas = section => page.locator(`#${section} [data-procedural-ascii] canvas`).evaluate(c => c.toDataURL());
-      await expect.poll(() => canvas('default')).toBe(await canvas('baseline'));
-      parity.push({ width, defaultHash: hash(await canvas('default')), baselineHash: hash(await canvas('baseline')), exactPixels: true });
+      // Both canvases must be compared on the same tick. Taking the baseline once and then polling
+      // the default section raced the reduced-motion still frame: if the baseline was captured
+      // before it had painted, the two data URLs could never match and the poll failed even though
+      // the rendered pixels were identical. Wait for both canvases to carry real painted bytes and
+      // then require exact equality in the same sample.
+      const painted = data => data.startsWith('data:image/png;base64,') && data.length > 5000;
+      await expect.poll(async () => {
+        const [a, b] = await Promise.all([canvas('default'), canvas('baseline')]);
+        return painted(a) && painted(b) && a === b;
+      }, { timeout: 15000, intervals: [100, 200, 400] }).toBe(true);
+      const [defaultFrame, baselineFrame] = await Promise.all([canvas('default'), canvas('baseline')]);
+      assert.equal(defaultFrame, baselineFrame, `default and baseline pixels differ at ${width}px in the ${kind} consumer`);
+      parity.push({ width, defaultHash: hash(defaultFrame), baselineHash: hash(baselineFrame), exactPixels: true });
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       await writeFile(join(output, `${kind}-axe-${width}.json`), JSON.stringify(axe.violations, null, 2)); assert.deepEqual(axe.violations, []);
       await page.screenshot({ path: join(output, `${kind}-${width}.png`), fullPage: true });

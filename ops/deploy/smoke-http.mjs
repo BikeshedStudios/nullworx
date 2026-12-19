@@ -6,6 +6,11 @@ import { createHash } from "node:crypto";
 import { resolve4, resolve6 } from "node:dns/promises";
 import { get as httpsGet } from "node:https";
 
+export const operationsMode = "operations-loop30";
+export const commerceMode = "commerce-no-ascii";
+export const commerceIndexPaths = ["/", "/studio", "/studio/services", "/studio/themes/signal", "/studio/themes/press", "/studio/themes/staple", "/studio/docs", "/studio/support", "/about", "/kits/bento-duo"];
+export const retiredPaths = ["/effects/ascii-waves", "/effects/refractive-type", "/effects/impossible-material", "/api/effects/visual-frontier/source", "/media/ascii/loop30-v2-807bb27e.mp4"];
+export const commercePages = [...commerceIndexPaths, "/privacy", "/licenses", "/drops", "/effects", "/effects/magnetic-focus", "/effects/glyph-morph", "/effects/prism-text", "/effects/digital-wake", "/effects/ashfall-type", "/effects/seam-erosion", "/effects/sediment-reveal"];
 export const featuredMode = "ascii-loop30-direct-permission";
 export const featuredMedia = JSON.parse(readFileSync(new URL("./ascii-featured-media.json", import.meta.url), "utf8"));
 export const featuredSize = 12862251;
@@ -43,18 +48,21 @@ export function metadata(html) {
 function invariant(condition, message) { if (!condition) throw new Error(message); }
 
 export async function smoke({ baseUrl, profile = "origin", commit = "", digest = "", asset = null, media = "unavailable" }) {
-  invariant(["unavailable", featuredMode].includes(media), "Unsupported media mode");
+  invariant(["unavailable", featuredMode, commerceMode, operationsMode].includes(media), "Unsupported media mode");
   const base = new URL(baseUrl);
   invariant(base.pathname === "/" && !base.search && !base.username && !base.password, "Use an origin without credentials, path or query");
   invariant(["origin", "edge"].includes(profile), "profile must be origin or edge");
   invariant(profile !== "edge" || base.origin === canonicalOrigin, "Edge checks require the exact canonical domain");
   invariant(profile !== "origin" || (base.protocol === "http:" && base.hostname === "127.0.0.1"), "Origin checks require an explicit loopback HTTP endpoint (SSH tunnel allowed)");
   const checks = [];
+  const operations = media === operationsMode;
+  const commerce = operations || media === commerceMode;
+  const retired = operations ? retiredPaths.filter(path => path !== featuredMedia.src) : retiredPaths;
   const legacy = commit === legacyRelease;
   const scopedPages = pathsForRelease(commit, publicPaths);
-  const pages = legacy ? scopedPages.filter(path => path === "/" || path === "/effects" || path.startsWith("/effects/")) : scopedPages;
+  const pages = commerce ? commercePages : legacy ? scopedPages.filter(path => path === "/" || path === "/effects" || path.startsWith("/effects/")) : scopedPages;
   const scopedIndex = pathsForRelease(commit, indexablePaths);
-  const submittedPaths = legacy ? scopedIndex.filter(path => path !== "/kits/bento-duo") : scopedIndex;
+  const submittedPaths = commerce ? commerceIndexPaths : legacy ? scopedIndex.filter(path => path !== "/kits/bento-duo") : scopedIndex;
   const request = path => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(15000), headers: { "User-Agent": "Nullworx-production-smoke/1" } });
   async function check(name, fn) {
     try { await fn(); checks.push({ name, passed: true }); }
@@ -82,9 +90,17 @@ export async function smoke({ baseUrl, profile = "origin", commit = "", digest =
     security(response);
     const html = await response.text();
     const meta = metadata(html);
+    if (commerce) {
+      for (const tag of html.matchAll(/<a\b[^>]*>/gi)) {
+        const href = attributes(tag[0]).href;
+        if (!href) continue;
+        const target = new URL(href, canonicalOrigin);
+        invariant(target.origin !== canonicalOrigin || !retired.includes(target.pathname.replace(/\/$/, "")), `Link to retired URL: ${href}`);
+      }
+    }
     const expected = path === "/" ? [canonicalOrigin, `${canonicalOrigin}/`] : [`${canonicalOrigin}${path}`];
     invariant(meta.canonicals.length === 1 && expected.includes(meta.canonicals[0]), `Incorrect canonical: ${meta.canonicals.join(",")}`);
-    if (indexablePaths.includes(path)) {
+    if ((commerce ? commerceIndexPaths : indexablePaths).includes(path)) {
       invariant(/\bindex\b/.test(meta.robots) && !/noindex|nofollow|none/.test(meta.robots), `Public page robots: ${meta.robots}`);
       invariant(!/noindex|nofollow|none/i.test(response.headers.get("x-robots-tag") || ""), "Public page X-Robots-Tag blocks indexing");
     } else {
@@ -95,7 +111,23 @@ export async function smoke({ baseUrl, profile = "origin", commit = "", digest =
       }
     }
     invariant(/<h1\b/i.test(html), "Missing H1");
-    if (path === "/effects") for (const slug of galleryEffects.filter(slug => pathsForRelease(commit, [`/effects/${slug}`]).length)) invariant(html.includes(`/effects/${slug}`), `Gallery lacks ${slug}`);
+    if (commerce && commerceIndexPaths.includes(path) && path !== "/kits/bento-duo") {
+      invariant(/Shopify/i.test(html), "Commerce content missing");
+      invariant(!/href=["']\/effects(?:["'/#?])/.test(html), "Legacy effects promoted on commerce page");
+      invariant(!/href=["']\/kits\/signature-hero/.test(html), "Legacy kit promoted on commerce page");
+    }
+    if (operations && path === "/") {
+      invariant(/data-phosphor-hero/.test(html) && /data-aquatic-wordmark/.test(html), "Missing aquatic opening");
+      invariant(html.includes('href="/studio"') && html.includes('href="mailto:support@nullworx.space?subject=Nullworx%20pilot%20enquiry"'), "Missing contact or commerce path");
+      for (const stage of ["observe", "qualify", "test", "review"]) invariant(html.includes(`id="evidence-${stage}"`), "Missing method stage");
+      invariant(!/(?:https?:\/\/)?(?:localhost|127\.0\.0\.1)(?::\d+)?|<iframe|\/home\/[A-Za-z0-9._-]+\//i.test(html), "Preview or local material in home");
+    }
+    if (commerce && !operations && path === "/") {
+      for (const id of ["signal", "press", "staple"]) invariant(html.includes(`/studio/themes/${id}`) && html.includes(`https://${id}.nullworx.space/`), `Theme ${id} missing`);
+      invariant(html.includes('/studio/services') && html.includes('live-storefronts'), "Viewer or services missing");
+      invariant(!/<canvas\b|<video\b/i.test(html), "Legacy render surface on homepage");
+    }
+    if (!commerce && path === "/effects") for (const slug of galleryEffects.filter(slug => pathsForRelease(commit, [`/effects/${slug}`]).length)) invariant(html.includes(`/effects/${slug}`), `Gallery lacks ${slug}`);
     if (path === "/kits/bento-duo") {
       invariant(html.includes("Orbit Bento 02") && html.includes("Foil Reactor"), "Both approved kits required");
       invariant(html.includes('href="https://bikeshedstudios.gumroad.com/l/dordxw"'), "Verified checkout missing");
@@ -139,7 +171,31 @@ export async function smoke({ baseUrl, profile = "origin", commit = "", digest =
     invariant(/noindex/.test(meta.robots) || /noindex/i.test(response.headers.get("x-robots-tag") || ""), "Missing noindex");
     if (path.startsWith("/lab/")) invariant(/noindex/i.test(response.headers.get("x-robots-tag") || ""), "Lab header lacks noindex");
   });
-  if (media === featuredMode) {
+  if (commerce) for (const path of retired) await check(`retired ${path}`, async () => {
+    const response = await request(path);
+    invariant([404, 410].includes(response.status), `Retired URL returned ${response.status}`);
+  });
+  if (operations) {
+    for (const [file, hash, mime] of [
+      ["film-568bec1e", "568bec1e97673964670ab1ed56c1cd463e37780a8f137e719b62416729454bf3", "video/mp4"],
+      ["poster-34fd7850", "34fd7850074b8bda3d4d4d40b4cf2eae616bb19d8d55c905bb35a2e1b43b669a", "image/webp"],
+    ]) await check("aquarium " + file, async () => {
+      const url = new URL("/media/studio/" + file, base);
+      const response = await request(url);
+      invariant(response.status === 200 && response.headers.get("content-type") === mime, "Missing aquarium asset");
+      invariant(createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex") === hash, "Aquarium checksum");
+      const range = await fetch(url, {headers:{Range:"bytes=0-31"}, redirect:"manual", signal:AbortSignal.timeout(10000)});
+      invariant(range.status === 206 && (await range.arrayBuffer()).byteLength === 32, "Aquarium range");
+    });
+    await check("non-public review paths excluded", async () => {
+      if (profile === "edge") {
+        for (const path of ["/tools/fin-editor-012.html", "/kits/signature-hero", "/lab/design-dna"]) {
+          invariant((await request(path)).status === 404, "Review interface publicly accessible: " + path);
+        }
+      }
+    });
+  }
+  if (media === featuredMode || operations) {
     await check("featured media HEAD", async () => {
       const response = await fetch(new URL(featuredMedia.src, base), { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(15000) });
       invariant(response.status === 200, `Featured HEAD HTTP ${response.status}`);
@@ -196,14 +252,14 @@ export async function smoke({ baseUrl, profile = "origin", commit = "", digest =
       if (asset) invariant(createHash("sha256").update(response.bytes).digest("hex") === asset.sha256, `IPv${family} serves different build bytes`);
     });
     for (const origin of ["http://nullworx.space", "http://www.nullworx.space", "https://www.nullworx.space"]) await check(`redirect ${origin}`, async () => {
-      const path = "/effects/ashfall-type?smoke=1";
+      const path = commerce ? "/studio/services?smoke=1" : "/effects/ashfall-type?smoke=1";
       const first = await fetch(origin + path, { redirect: "manual", signal: AbortSignal.timeout(15000) });
       invariant([301, 308].includes(first.status), `Non-permanent redirect: ${first.status}`);
       const response = await fetch(origin + path, { signal: AbortSignal.timeout(15000) });
       invariant(response.status === 200 && response.url === canonicalOrigin + path, `Final destination: ${response.status} ${response.url}`);
     });
   }
-  return { schema: 1, suite: "http", profile, baseUrl: base.origin, commit, digest, asset, media, featuredMedia: media === featuredMode ? featuredMedia : null, checkedAt: new Date().toISOString(), passed: checks.every(c => c.passed), checks };
+  return { schema: 1, suite: "http", profile, baseUrl: base.origin, commit, digest, asset, media, featuredMedia: media === featuredMode || operations ? featuredMedia : null, checkedAt: new Date().toISOString(), passed: checks.every(c => c.passed), checks };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

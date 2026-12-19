@@ -147,6 +147,7 @@ test("390 and 320px, links, keyboard, reduced motion and context loss remain usa
     await expect(page.getByRole("status", { name: "Material status" })).toContainText("Reduced motion");
   }
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.getByTestId("play")).toBeEnabled();
   await page.locator(`${surface} canvas`).evaluate(c => c.dispatchEvent(new Event("contextlost", { cancelable: true })));
   await expect(page.locator(surface)).toHaveAttribute("data-ready", "false");
   await expect(page.getByRole("status", { name: "Material status" })).toContainText("Canvas context lost");

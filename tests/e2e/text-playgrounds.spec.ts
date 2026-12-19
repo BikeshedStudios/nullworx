@@ -229,6 +229,21 @@ test("Prism speed/intensity drive CSS; pause freezes and resume continues; reduc
   const first = await position();
   await expect.poll(position).not.toBe(first);
   await page.getByTestId("toggle-motion").click();
+  // Wait for the pause state to actually render before sampling the frozen
+  // position. Reading immediately after the click races React's commit and
+  // one animation frame (pre-existing flake; base main fails it the same way).
+  await expect(effect).toHaveAttribute("data-paused", "true");
+  await expect(effect).toHaveCSS("animation-play-state", "paused");
+  // Chromium can advance a composited background-position animation for a few
+  // frames after the style flip. Wait for the rendered value to actually settle,
+  // then assert the frozen contract. This is a deterministic wait, not a
+  // relaxation: if the animation keeps running, the poll times out and fails.
+  const settled = async () => {
+    const sample = await position();
+    await page.waitForTimeout(80);
+    return (await position()) === sample;
+  };
+  await expect.poll(settled, { timeout: 5000 }).toBe(true);
   const paused = await position();
   await page.waitForTimeout(180);
   expect(await position()).toBe(paused);

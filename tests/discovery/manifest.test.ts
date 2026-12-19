@@ -21,10 +21,10 @@ describe("discovery manifest", () => {
 
   it("keeps indexability fail-closed and limited to approved effects", () => {
     const indexable = getIndexableEffects();
-    expect(indexable).toHaveLength(9);
+    expect(indexable).toHaveLength(0);
     expect(indexable.map((effect) => effect.slug)).not.toContain("digital-wake");
     expect(indexable.every((effect) => effect.releaseState === "approved")).toBe(true);
-    expect(getIndexablePages().map((page) => page.path)).toEqual(["/", "/effects", "/kits/bento-duo"]);
+    expect(getIndexablePages().map((page) => page.path)).toEqual(["/", "/kits/bento-duo"]);
   });
 
   it("retains Digital Wake as Beta and outside indexing", () => {
@@ -39,7 +39,7 @@ describe("discovery manifest", () => {
 
   it("treats ASCII media as fallback-only, never as cleared hosting", () => {
     const ascii = getDiscoveryEffect("ascii-waves");
-    expect(ascii?.indexStatus).toBe("index");
+    expect(ascii?.indexStatus).toBe("noindex");
     expect(ascii?.media.hostingRights).toBe("unverified");
     expect(ascii?.media.indexingImpact).toBe("fallback-only");
     expect(ascii?.evidence.media).toBe("MEDIA_PROVISIONING.md");

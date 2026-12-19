@@ -1,3 +1,4 @@
+import { operationsHome } from "@/lib/discovery/commerce";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/space-grotesk/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
@@ -5,8 +6,7 @@ import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@fontsource/space-mono/latin-400.css";
 import "@fontsource/space-mono/latin-700.css";
 import "./globals.css";
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
+import { SiteChrome } from "@/components/site/site-chrome";
 import { isDropsConfigured } from "@/lib/distribution/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_PUBLISHER, SITE_TAGLINE, siteOrigin } from "@/lib/site";
 
@@ -59,12 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <SiteHeader dropsAvailable={dropsAvailable} />
-        {children}
-        <SiteFooter dropsAvailable={dropsAvailable} />
+        <SiteChrome studio={operationsHome} dropsAvailable={dropsAvailable}>{children}</SiteChrome>
       </body>
     </html>
   );

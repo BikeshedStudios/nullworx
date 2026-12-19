@@ -11,7 +11,7 @@ const read = (name: string) => readFileSync(`components/visual-frontier/${name}`
 describe("Visual Frontier publication contracts", () => {
   it("adds exactly the two approved effects without replacing accepted effects", () => {
     expect(EFFECTS.map(e => e.slug)).toEqual(["magnetic-focus", "glyph-morph", "prism-text", "ascii-waves", "digital-wake", "ashfall-type", "seam-erosion", "sediment-reveal", "refractive-type", "impossible-material"]);
-    expect(getIndexableEffects().slice(-2).map(e => e.slug)).toEqual(["refractive-type", "impossible-material"]);
+    expect(getIndexableEffects()).toEqual([]);
     expect(FRONTIER_STUDIES.map(s => s.defaults)).toEqual([[.5,.45],[.5,.55]]);
     expect(FRONTIER_STUDIES.map(s => s.variants)).toEqual([["Spectral mass", "Split signal"],["Quicksilver", "Folded mineral"]]);
   });

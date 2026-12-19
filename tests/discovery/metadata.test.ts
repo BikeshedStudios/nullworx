@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { RETIRED_EFFECTS } from "@/lib/discovery/commerce";
 import { DISCOVERY_MANIFEST } from "@/lib/discovery/manifest";
 import {
   createPageMetadata,
@@ -37,14 +38,14 @@ describe("discovery metadata", () => {
     expect(absoluteUrl("/effects/magnetic-focus")).toBe("https://nullworx.space/effects/magnetic-focus");
   });
 
-  it("makes the homepage and gallery indexable with self-canonicals", () => {
+  it("indexes commerce homepage but not legacy gallery", () => {
     const home = homeMetadata();
     const gallery = galleryMetadata();
     expect(canonical(home)).toBe("https://nullworx.space");
     expect(canonical(gallery)).toBe("https://nullworx.space/effects");
     expect(robotsContent(home)).toBe("index, follow");
-    expect(robotsContent(gallery)).toBe("index, follow");
-    expect(home.title).toEqual({ absolute: "nullworx.space — UI Forge React effects" });
+    expect(robotsContent(gallery)).toBe("noindex, follow");
+    expect(home.title).toEqual({ absolute: "Shopify themes & Liquid development | Nullworx Studio" });
     expect(gallery.title).toEqual({ absolute: "UI Forge effect gallery — nullworx.space" });
   });
 
@@ -52,6 +53,7 @@ describe("discovery metadata", () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const effect of DISCOVERY_MANIFEST.effects) {
+      if (RETIRED_EFFECTS.has(effect.slug)) continue;
       const metadata = effectMetadata(effect.slug);
       const title = titleText(metadata);
       expect(title, effect.slug).toBeTruthy();
@@ -61,13 +63,14 @@ describe("discovery metadata", () => {
       titles.add(String(title));
       descriptions.add(String(metadata.description));
     }
-    expect(titles.size).toBe(DISCOVERY_MANIFEST.effects.length);
-    expect(descriptions.size).toBe(DISCOVERY_MANIFEST.effects.length);
+    expect(titles.size).toBe(DISCOVERY_MANIFEST.effects.length - RETIRED_EFFECTS.size);
+    expect(descriptions.size).toBe(DISCOVERY_MANIFEST.effects.length - RETIRED_EFFECTS.size);
   });
 
   it("indexes only approved effect pages and keeps Digital Wake noindex", () => {
     for (const effect of DISCOVERY_MANIFEST.effects) {
       const metadata = effectMetadata(effect.slug);
+      if (RETIRED_EFFECTS.has(effect.slug)) { expect(metadata.alternates).toBeUndefined(); expect(robotsContent(metadata)).toBe("noindex, nofollow"); continue; }
       expect(canonical(metadata)).toBe(absoluteUrl(effect.canonicalPath));
       if (effect.indexStatus === "index") {
         expect(robotsContent(metadata), effect.slug).toBe("index, follow");

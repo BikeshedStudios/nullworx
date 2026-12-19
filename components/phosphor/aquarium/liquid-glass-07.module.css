@@ -1,0 +1,28 @@
+/* PHOSPHOR 07 only: all five page glass surfaces share the liquid material.
+   The 06 donor's glass files stay untouched; this module is loaded by the
+   shared environment but its opt-in class is only applied on the 07 page.
+   Purpose and Systems keep a centre scrim so their cream copy survives the
+   moving plate; the resolution panes remain clear because they carry no text. */
+
+.environment [data-glass-surface][data-glass-panel][data-glass-panel] {
+  border-color: rgb(246 249 255 / 30%);
+  background:
+    radial-gradient(125% 118% at 50% 48%, rgb(8 4 20 / 0%) 38%, rgb(8 4 20 / 26%) 100%),
+    linear-gradient(135deg var(--aq-in-oklab), rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 5%) 15%, transparent 34%, transparent 68%, rgb(150 160 255 / 7%) 84%, rgb(255 255 255 / 12%) 100%),
+    linear-gradient(180deg var(--aq-in-oklab), rgb(28 13 54 / 18%), rgb(7 3 16 / 34%));
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 48%),
+    inset -1px -1px 0 rgb(7 3 16 / 62%),
+    inset 0 0 42px rgb(190 212 255 / 6%),
+    0 34px 100px rgb(0 0 0 / 34%);
+}
+
+/* Text-bearing cards retain a dark liquid body for the approved cream copy. */
+.environment [data-glass-surface][data-glass-panel="purpose"][data-glass-panel],
+.environment [data-glass-surface][data-glass-panel="systems"][data-glass-panel] {
+  background:
+    radial-gradient(94% 100% at 48% 50%, rgb(5 2 12 / 68%) 0%, rgb(5 2 12 / 56%) 58%, rgb(5 2 12 / 18%) 85%, rgb(5 2 12 / 0%) 100%),
+    radial-gradient(125% 118% at 50% 48%, rgb(8 4 20 / 0%) 38%, rgb(8 4 20 / 26%) 100%),
+    linear-gradient(135deg var(--aq-in-oklab), rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 5%) 15%, transparent 34%, transparent 68%, rgb(150 160 255 / 7%) 84%, rgb(255 255 255 / 12%) 100%),
+    linear-gradient(180deg var(--aq-in-oklab), rgb(28 13 54 / 18%), rgb(7 3 16 / 34%));
+}

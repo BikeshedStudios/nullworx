@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "note": "Approved public-source media for the PHOSPHOR 08 public export. Paths are repository-relative. Display-only owner assets are excluded from the MIT code licence; see ASSET_LICENSES.md.",
+  "media": [
+    {
+      "path": "app/icon.svg",
+      "bytes": 1088,
+      "sha256": "9dc8779df9a7bbefcfddfc7f101a6adf3b752e3e15d7f9dc51ff81ffa2273b8d"
+    },
+    {
+      "path": "app/studio/assets/frame-fixture.webp",
+      "bytes": 8316,
+      "sha256": "c47b4835ef8770e55de41b4c14404c499630c2437423e226696cbd7897b63939"
+    },
+    {
+      "path": "app/studio/assets/nullworx-effects.webp",
+      "bytes": 59538,
+      "sha256": "681b82dd3013823014efc8df02c73ee8ae958d80fa2b7f418a3b74458345d002"
+    },
+    {
+      "path": "app/studio/assets/press-cart-public.webp",
+      "bytes": 33256,
+      "sha256": "45244418dd1f64950f0db91e6e8e35dc3db7659c271f825eb5ceb55b915115a7"
+    },
+    {
+      "path": "app/studio/assets/press-home-public.webp",
+      "bytes": 38440,
+      "sha256": "b808de74f4aed9cb22b5ad8765d9770d42322cfb5b6b8caa0b61ce63f94e3740"
+    },
+    {
+      "path": "app/studio/assets/press-mobile-public.webp",
+      "bytes": 17210,
+      "sha256": "f0acbd0522c03ee572c996e96c4550ea510e407d3ba9f43c6dd54b5118a83b22"
+    },
+    {
+      "path": "app/studio/assets/press-product-public.webp",
+      "bytes": 39364,
+      "sha256": "9daee0b36bf6c613fae16f52e1c094c88bb966297e88ec796d3bd522539537c0"
+    },
+    {
+      "path": "app/studio/assets/signal-cart-public.webp",
+      "bytes": 33766,
+      "sha256": "9d481848a716da002e307649c5cfe8eb864f17ddce63abfb1e4c334c7798daa8"
+    },
+    {
+      "path": "app/studio/assets/signal-home-public.webp",
+      "bytes": 37394,
+      "sha256": "47275b3950a7170dbf8404088f0bd8b21a3c59ffa48c6123b0a0406448b39000"
+    },
+    {
+      "path": "app/studio/assets/signal-mobile-public.webp",
+      "bytes": 16206,
+      "sha256": "f2dcae79b1cf897e494fef21040df89f29ee077a652f614958097aeae20add80"
+    },
+    {
+      "path": "app/studio/assets/signal-product-public.webp",
+      "bytes": 36172,
+      "sha256": "e1f54cf421cf3ada1976b8769f64386e2d95bd9974468461a74cba629fcc4133"
+    },
+    {
+      "path": "app/studio/assets/sikt-panel.webp",
+      "bytes": 13788,
+      "sha256": "c004d1c1e234661d9d3d95bd417a1d7187bcb9b73b8eaf4eaf1fc3d7d7c96120"
+    },
+    {
+      "path": "app/studio/assets/staple-cart-public.webp",
+      "bytes": 32734,
+      "sha256": "857cfa2abf1644ccae9a901bf829745216842c7afac8870516788fbbdf9c0464"
+    },
+    {
+      "path": "app/studio/assets/staple-home-public.webp",
+      "bytes": 41796,
+      "sha256": "ebc176b735aab76d8463df347c55ad74ed34215d1c2c5a9fe65f0c0cbcbb568d"
+    },
+    {
+      "path": "app/studio/assets/staple-mobile-public.webp",
+      "bytes": 19126,
+      "sha256": "8006a8bfa549555547ec5c65b1a734ec128f67dec79f77c85e2693a986860014"
+    },
+    {
+      "path": "app/studio/assets/staple-product-public.webp",
+      "bytes": 35900,
+      "sha256": "03b03e0cceaa4a6870ae53fd046cd7bf29ef294ec9b977127e3a15bde164ff37"
+    },
+    {
+      "path": "assets/phosphor/brand/wordmark-card.png",
+      "bytes": 209245,
+      "sha256": "21521ac5e3ec0dfc7084ad73a078109f1e43010d763769672591c6362cf1e620"
+    },
+    {
+      "path": "assets/phosphor/brand/wordmark-paper.svg",
+      "bytes": 2809,
+      "sha256": "1ac995212b2815182704ddec7d1dd9fe05dafa72a85bbd02bc06d5c673c06a8d"
+    },
+    {
+      "path": "assets/phosphor/clarity/roomops-public-schematic.webp",
+      "bytes": 44768,
+      "sha256": "76510a8e4dda17deb0d15a7779528f52398c4fbc4c55259970e11005e91cef8f"
+    },
+    {
+      "path": "components/signature-hero/instrument-serif-latin-400-italic.woff2",
+      "bytes": 22128,
+      "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+    },
+    {
+      "path": "docs/bento-duo-01/previews/foil-1440.png",
+      "bytes": 683414,
+      "sha256": "8ac2b0668bbfdb6c8b25fe4d5564f78367117f0cdadcaf5b4a708b6f0a17ddf8"
+    },
+    {
+      "path": "docs/bento-duo-01/previews/foil-390.png",
+      "bytes": 502245,
+      "sha256": "64dd5cb2f8ea9656f52d94c6e87529581f6dd306fe855ec751bcd340b112c3fa"
+    },
+    {
+      "path": "docs/bento-duo-01/previews/orbit-1440.png",
+      "bytes": 143942,
+      "sha256": "a0a846ada5e3125178fab7b99dc8ac1e2f21f443464ebcb56adafd6fda47968d"
+    },
+    {
+      "path": "docs/bento-duo-01/previews/orbit-390.png",
+      "bytes": 124183,
+      "sha256": "532ae2edde2e4ed7cd7920c1b04c251a25e466506ded8c0ee55dc483bcf71a0c"
+    },
+    {
+      "path": "docs/images/ui-forge-home.png",
+      "bytes": 180249,
+      "sha256": "97910c619b4c5d133fcab465c9245ba70bb8a0755f890543fbbf8205deda185d"
+    },
+    {
+      "path": "public/material-wave-a/mineral-study.webp",
+      "bytes": 191302,
+      "sha256": "7821ec1ef7053b25259421e746a533e001702df081a113ac38db24bb0542edba"
+    }
+  ]
+}
