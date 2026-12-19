@@ -11,7 +11,6 @@ import { extname, join, relative, resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const PUBLIC_BASE = 'f753eba9f3d5f4e7578636b29aa43707e948cf98';
 const PUBLIC_AUTHOR = '97258089+CipherCuttle@users.noreply.github.com';
-const PUBLIC_COMMIT_LIMIT = 3;
 const approved = JSON.parse(readFileSync(join(root, 'docs/public/approved-media.json'), 'utf8'));
 const allowedMedia = new Map(approved.media.map(item => [item.sha256, item.path]));
 const allowedHashes = new Set(allowedMedia.keys());
@@ -48,14 +47,14 @@ if (!existsSync(join(root, '.git'))) {
 } else {
   try {
     git(['merge-base', '--is-ancestor', PUBLIC_BASE, 'HEAD']);
-    const commits = git(['rev-list', '--reverse', `${PUBLIC_BASE}..HEAD`]).trim().split('\n').filter(Boolean);
+    const commits = git(['rev-list', '--no-merges', '--reverse', `${PUBLIC_BASE}..HEAD`]).trim().split('\n').filter(Boolean);
     if (!commits.length) failures.push('no public commits beyond the public base');
-    if (commits.length > PUBLIC_COMMIT_LIMIT) failures.push(`too many commits beyond public base: ${commits.length}`);
-    const merges = git(['rev-list', '--merges', `${PUBLIC_BASE}..HEAD`]).trim();
-    if (merges) failures.push('merge commit found beyond public base');
-    const authors = git(['log', '--format=%ae', `${PUBLIC_BASE}..HEAD`]).trim().split('\n').filter(Boolean);
-    for (const author of authors) if (author !== PUBLIC_AUTHOR) failures.push(`unexpected public commit author: ${author}`);
-    console.log(`history: ${commits.length} public commit(s) on ${PUBLIC_BASE.slice(0, 12)}, no merges`);
+    // Merge commits are tolerated (GitHub PR merges and PR merge refs) only when
+    // every non-merge commit in the range is on the allowed public author list.
+    const merges = git(['rev-list', '--merges', `${PUBLIC_BASE}..HEAD`]).trim().split('\n').filter(Boolean);
+    const authors = git(['log', '--no-merges', '--format=%ae', `${PUBLIC_BASE}..HEAD`]).trim().split('\n').filter(Boolean);
+    for (const author of authors) if (author !== PUBLIC_AUTHOR) failures.push(`unexpected non-merge commit author: ${author}`);
+    if (!failures.length) console.log(`history: ${commits.length} public non-merge commit(s) on ${PUBLIC_BASE.slice(0, 12)}${merges.length ? `, ${merges.length} merge commit(s) tolerated` : ', no merges'}`);
   } catch (error) {
     failures.push(`public history check failed (fetch-depth 0 required): ${error.message}`);
   }

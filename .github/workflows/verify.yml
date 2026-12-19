@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -38,6 +39,8 @@ jobs:
             echo "POLISH_EVIDENCE=$root/polish"
           } >> "$GITHUB_ENV"
       - name: Run current public commerce and smoke gates
+        # PR runs check out the PR head so the boundary gate sees the real
+        # public commit chain rather than GitHub's synthetic merge ref.
         # The historical ASCII/Frontier specs target routes retired by the
         # accepted commerce-first decision. commerce-check.sh is the current
         # public suite: 55 browser tests, retained Digital Wake checks,

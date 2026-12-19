@@ -13,7 +13,7 @@ pnpm exec playwright install chromium --with-deps
 bash ops/deploy/commerce-check.sh "$RUNNER_TEMP/nullworx-commerce"
 ```
 
-The workflow sets receipt directories under `$RUNNER_TEMP` and checks out full history (`fetch-depth: 0`) so the boundary checker can verify the public commit ancestry. It contains no private absolute paths and no deployment step.
+The workflow sets receipt directories under `$RUNNER_TEMP` and checks out full history (`fetch-depth: 0`) so the boundary checker can verify the public commit ancestry. PR runs check out the PR head SHA (`github.event.pull_request.head.sha`) rather than GitHub's synthetic merge ref. The public boundary gate tolerates merge commits only when every non-merge commit in the range is on the allowed owner-author list and the content/media checks pass; private or non-owner commits before the public base are rejected. It contains no private absolute paths and no deployment step.
 
 ## Why the old Playwright command was replaced
 
